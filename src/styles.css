@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Arial, sans-serif;
+  text-align: center;
+
+  background: #222;
+  color: white;
+}
+
+.app {
+  padding-top: 25px;
+}
+
+h1 {
+  margin: 0 0 5px;
+}
+
+p {
+  color: #aaa;
+  margin-top: 0;
+}
+
+.controls {
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px 18px;
+  margin: 5px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #ff1493;
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff3ca5;
+}
+
+#reverseButton.active {
+  background: #00aaff;
+}
+
+#drawIndicator {
+  display: inline-block;
+
+  margin-left: 8px;
+  padding: 5px 10px;
+
+  border-radius: 5px;
+
+  background: #444;
+
+  font-size: 14px;
+}
+
+#drawIndicator.active {
+  background: #00aa44;
+}
+
+#status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.container {
+  position: relative;
+
+  width: 640px;
+  height: 480px;
+
+  margin: 20px auto;
+
+  overflow: hidden;
+
+  border: 2px solid #444;
+  background: #111;
+}
+
+/*
+  Only the webcam is mirrored.
+
+  Normal drawing coordinates are not
+  mirrored, so normal mode follows
+  the pen movement.
+*/
+
+#webcam {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 640px;
+  height: 480px;
+
+  object-fit: cover;
+
+  transform: scaleX(-1);
+
+  z-index: 1;
+}
+
+#drawingCanvas {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 640px;
+  height: 480px;
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+#trackingCanvas {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 640px;
+  height: 480px;
+
+  z-index: 10;
+
+  pointer-events: none;
+}
